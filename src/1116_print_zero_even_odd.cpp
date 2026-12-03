@@ -1,6 +1,5 @@
-#include "other_topics/concurrency/1116_print_zero_even_odd.h"
+#include "1116_print_zero_even_odd.h"
 
-#include <algorithm>
 #include <string>
 
 namespace _1116 {
@@ -18,7 +17,6 @@ namespace _1116 {
     */
     ZeroEvenOdd::ZeroEvenOdd(int num) : n(num) {}
 
-    // printNumber(x) outputs "x", where x is an integer.
     void ZeroEvenOdd::zero(std::function<void(int)> printNumber) {
         for (int i = 0; i < n; ++i) {
             std::unique_lock<std::mutex> lock(mx);
@@ -34,6 +32,8 @@ namespace _1116 {
     }
 
     void ZeroEvenOdd::even(std::function<void(int)> printNumber) {
+        // n == 4, i == 2,4 → 2, 4/2 = 2
+        // n == 5, i == 2,4 → 2, 5/2 = 2
         for (int i = 0; i < n / 2; ++i) {
             std::unique_lock<std::mutex> lock(mx);
             cv.wait(lock, [this] { return state == 2; });
@@ -49,6 +49,8 @@ namespace _1116 {
     }
 
     void ZeroEvenOdd::odd(std::function<void(int)> printNumber) {
+        // n == 4, i == 1,3 → 2, (5+1)/2 = 3
+        // n == 5, i == 1,3,5 → 3, (5+1)/2 = 3
         for (int i = 0; i < (n + 1) / 2; ++i) {
             std::unique_lock<std::mutex> lock(mx);
             cv.wait(lock, [this] { return state == 1; });

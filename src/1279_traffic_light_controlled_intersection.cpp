@@ -1,4 +1,5 @@
-#include "other_topics/concurrency/1279_traffic_light_controlled_intersection.h"
+#include "1279_traffic_light_controlled_intersection.h"
+#include <mutex>
 
 namespace _1279 {
 

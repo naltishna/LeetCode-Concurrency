@@ -1,7 +1,4 @@
-#include <iostream>
-#include <syncstream>
-
-#include "other_topics/concurrency/1226_the_dining_philosophers.h"
+#include "1226_the_dining_philosophers.h"
 
 namespace _1226 {
 
@@ -30,7 +27,6 @@ namespace _1226 {
                                         std::function<void()> putRightFork) {
         int leftFork = philosopher;
         int rightFork = (philosopher + 1) % 5;
-        std::osyncstream(std::cout) << "left: " << leftFork << ", right: " << rightFork << std::endl;
 
         std::unique_lock<std::mutex> lock(limit);
         std::lock_guard<std::mutex> l_fork(forks[leftFork]);

@@ -10,20 +10,21 @@
 #include <utility>
 #include <vector>
 
-#include "../../support/test_support.h"
-#include "../../support/concurrency_test_utils.h"
-#include "other_topics/concurrency/1115_print_foobar_alternately.h"
-#include "other_topics/concurrency/1116_print_zero_even_odd.h"
-#include "other_topics/concurrency/1117_building_H2O.h"
-#include "other_topics/concurrency/1195_fizz_buzz_multithreaded.h"
-#include "other_topics/concurrency/1226_the_dining_philosophers.h"
-#include "other_topics/concurrency/1279_traffic_light_controlled_intersection.h"
-#include "other_topics/concurrency/1114_print_in_order.h"
+#include "../support/test_utils.h"
+#include "../support/concurrency_test_utils.h"
+#include "1115_print_foobar_alternately.h"
+#include "1116_print_zero_even_odd.h"
+#include "1117_building_H2O.h"
+#include "1195_fizz_buzz_multithreaded.h"
+#include "1226_the_dining_philosophers.h"
+#include "1279_traffic_light_controlled_intersection.h"
+#include "1114_print_in_order.h"
 
 namespace tests {
     void run_concurrency_tests() {
     // 1114. Print in Order
 #if 1
+    std::cout << "1114. Print in Order\n";
     {
         _1114_cv::Foo foo;
 
@@ -40,6 +41,7 @@ namespace tests {
         t3.join();
 
         custom_assert("firstsecondthird" == foo.getOutput());
+        std::cout << '\n';
     }
     {
         _1114_atomic::Foo foo;
@@ -57,14 +59,14 @@ namespace tests {
         t3.join();
 
         custom_assert("firstsecondthird" == foo.getOutput());
+        std::cout << '\n';
     }
 #endif
     // 1115. Print FooBar Alternately
 #if 1
+    std::cout << "\n1115. Print FooBar Alternately\n";
     {
         _1115::FooBar foobar(1);
-
-        std::cout << std::endl;
 
         std::function<void()> printFoo = []() { std::cout << "foo"; };
         std::function<void()> printBar = []() { std::cout << "bar"; };
@@ -76,11 +78,10 @@ namespace tests {
         t2.join();
 
         custom_assert("foobar" == foobar.getOutput());
+        std::cout << '\n';
     }
     {
         _1115::FooBar foobar(2);
-
-        std::cout << std::endl;
 
         auto printFoo = []() { std::cout << "foo"; };
         auto printBar = []() { std::cout << "bar"; };
@@ -92,14 +93,14 @@ namespace tests {
         t2.join();
 
         custom_assert("foobarfoobar" == foobar.getOutput());
+        std::cout << '\n';
     }
 #endif
     // 1116. Print Zero Even Odd
 #if 1
+    std::cout << "\n1116. Print Zero Even Odd\n";
     {
         _1116::ZeroEvenOdd zeroEvenOdd(2);
-
-        std::cout << std::endl;
 
         std::function<void(int)> printNumber = [](int x) { std::cout << x; };
 
@@ -112,11 +113,10 @@ namespace tests {
         c.join();
 
         custom_assert("0102" == zeroEvenOdd.getOutput());
+        std::cout << '\n';
     }
     {
         _1116::ZeroEvenOdd zeroEvenOdd(5);
-
-        std::cout << std::endl;
 
         std::function<void(int)> printNumber = [](int x) { std::cout << x; };
 
@@ -129,14 +129,14 @@ namespace tests {
         c.join();
 
         custom_assert("0102030405" == zeroEvenOdd.getOutput());
+        std::cout << '\n';
     }
 #endif
     // 1117. Building H2O
 #if 1
+    std::cout << "\n1117. Building H2O\n";
     {
         _1117::H2O h2o;
-
-        std::cout << std::endl;
 
         auto printHydrogen = []() { std::cout << "H"; };
         auto printOxygen = []() { std::cout << "O"; };
@@ -150,11 +150,10 @@ namespace tests {
         oxygen.join();
 
         custom_assert("HHO" == h2o.getOutput());
+        std::cout << '\n';
     }
     {
         _1117::H2O h2o;
-
-        std::cout << std::endl;
 
         auto printHydrogen = []() { std::cout << "H"; };
         auto printOxygen = []() { std::cout << "O"; };
@@ -185,11 +184,10 @@ namespace tests {
             };
 
         custom_assert(isValidH2O(out));
+        std::cout << '\n';
     }
     {
         _1117::H2O h2o;
-
-        std::cout << std::endl;
 
         auto printHydrogen = []() { std::cout << "H"; };
         auto printOxygen = []() { std::cout << "O"; };
@@ -204,7 +202,9 @@ namespace tests {
                 threads.emplace_back([&]() { h2o.oxygen(printOxygen); });
         }
 
-        for (auto& t : threads) t.join();
+        for (auto& t : threads) {
+            t.join();
+        }
 
         std::string out = h2o.getOutput();
         custom_assert(out.size() == water.size());
@@ -221,14 +221,14 @@ namespace tests {
             };
 
         custom_assert(isValidH2O(out));
+        std::cout << '\n';
     }
 #endif
     // 1195. Fizz Buzz Multithreaded
 #if 1
+    std::cout << "\n1195. Fizz Buzz Multithreaded\n";
     {
         _1195::FizzBuzz fizzbuzz(15);
-
-        std::cout << std::endl;
 
         auto printFizz = []() { std::cout << "fizz"; };
         auto printBuzz = []() { std::cout << "buzz"; };
@@ -246,11 +246,10 @@ namespace tests {
         d.join();
 
         custom_assert("12fizz4buzzfizz78fizzbuzz11fizz1314fizzbuzz" == fizzbuzz.getOutput());
+        std::cout << '\n';
     }
     {
         _1195::FizzBuzz fizzbuzz(5);
-
-        std::cout << std::endl;
 
         auto printFizz = []() { std::cout << "fizz"; };
         auto printBuzz = []() { std::cout << "buzz"; };
@@ -268,13 +267,13 @@ namespace tests {
         d.join();
 
         custom_assert("12fizz4buzz" == fizzbuzz.getOutput());
+        std::cout << '\n';
     }
 #endif
     // 1226. The Dining Philosophers
 #if 1
+    std::cout << "\n1226. The Dining Philosophers\n";
     {
-        std::cout << std::endl;
-
         _1226::DiningPhilosophers diningPhilosophers;
         std::ostringstream output;
         std::vector<Action> log_verify;
@@ -311,9 +310,8 @@ namespace tests {
                     [&, i]() { log(i, 1, 1, std::to_string(i) + " philosopher pick left fork"); },  // pick left
                     [&, i]() { log(i, 0, 3, std::to_string(i) + " philosopher eat"); },             // eat
                     [&, i]() { log(i, 1, 2, std::to_string(i) + " philosopher put left fork"); },   // put left
-                    [&, i]() { log(i, 2, 2, std::to_string(i) + " philosopher put right fork"); }   // put right 
+                    [&, i]() { log(i, 2, 2, std::to_string(i) + " philosopher put right fork"); }   // put right
                     );
-                std::cout << std::endl;
                 }
             );
         }
@@ -323,6 +321,7 @@ namespace tests {
         }
 
         output << ']';
+
         std::cout << output.str() << std::endl;
 
         verify_logic(log_verify);
@@ -330,13 +329,12 @@ namespace tests {
 #endif
     // 1279. Traffic Light Controlled Intersection
 #if 1
+    std::cout << "\n1279. Traffic Light Controlled Intersection\n";
     {
         enum class Road : char { A = 'A', B = 'B' };
         auto roadName = [](int road) { return (road == 1) ? static_cast<char>(Road::A) : static_cast<char>(Road::B); };
 
         {
-            std::cout << std::endl;
-
             _1279::TrafficLight trafficLight;
             std::vector<std::thread> threads;
             std::vector<std::pair<int, char>> cars = { { 1, 1 },{ 3, 1 },{ 5, 1 },{ 2, 2 },{ 4, 2 } };
@@ -364,9 +362,8 @@ namespace tests {
                 t.join();
             }
         }
+        std::cout << '\n';
         {
-            std::cout << std::endl;
-
             _1279::TrafficLight trafficLight;
             std::vector<std::thread> threads;
             std::vector<std::pair<int, char>> cars = { { 1, 1 },{ 2, 2 },{ 3, 1 },{ 4, 2 },{ 5, 1 } };

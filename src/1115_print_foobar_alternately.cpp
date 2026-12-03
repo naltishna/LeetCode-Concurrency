@@ -1,4 +1,4 @@
-#include "other_topics/concurrency/1115_print_foobar_alternately.h"
+#include "1115_print_foobar_alternately.h"
 
 namespace _1115 {
 
